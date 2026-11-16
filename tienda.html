@@ -104,7 +104,7 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;display:
 .kit:hover{box-shadow:0 18px 44px rgba(21,40,21,.1);transform:translateY(-3px);}
 .kit-top{position:relative;background:linear-gradient(160deg,var(--forest),var(--forest3));padding:22px 22px 20px;color:var(--cream);}
 .kit-type{font-size:10px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--sol-lt);}
-.kit-name{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:400;line-height:1.1;margin-top:8px;text-wrap:balance;}
+.kit-name{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:400;line-height:1.1;margin-top:8px;text-wrap:balance;min-height:2.2em;}
 .kit-kpis{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap;}
 .kit-kpi b{display:block;font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--cream);}
 .kit-kpi span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,241,233,.55);}
@@ -116,7 +116,7 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;display:
 .kit-list{list-style:none;font-size:13px;line-height:1.45;margin-bottom:18px;}
 .kit-list li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--border-lt);}
 .kit-list li b{font-family:'DM Mono',monospace;font-weight:500;color:var(--sol);flex:none;min-width:34px;}
-.kit-more{align-self:flex-start;background:none;border:none;font-size:12px;color:var(--sol);border-bottom:1px solid var(--sol-border);padding:0 0 1px;margin:-8px 0 18px;}
+.kit-more{align-self:flex-start;background:none;border:none;font-size:12.5px;color:var(--sol);border-bottom:1px solid var(--sol-border);padding:0 0 1px;margin:0 0 18px;}
 .kit-foot{margin-top:auto;}
 .kit-actions{display:flex;gap:8px;margin-top:14px;}
 .kit-actions .btn{flex:1;}
@@ -388,7 +388,7 @@ dialog::backdrop{background:rgba(21,40,21,.55);backdrop-filter:blur(3px);}
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="tienda/catalogo.js?v=1"></script>
+<script src="tienda/catalogo.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -423,14 +423,12 @@ function kitImgs(k){return(k.imgs||[]).map(function(id){return PROD[id]||C.extra
 function renderKits(){
   $('kitsGrid').innerHTML=C.kits.map(function(k){
     var im=kitImgs(k);
-    var top=k.incluye.slice(0,5),rest=k.incluye.length-top.length;
     return'<article class="kit">'+
       '<div class="kit-top"><span class="kit-type">'+esc(k.tipo)+'</span><h3 class="kit-name">'+esc(k.nombre)+'</h3>'+
       '<div class="kit-kpis">'+k.kpis.map(function(x){return'<div class="kit-kpi"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('')+'</div></div>'+
       (im.length?'<div class="kit-imgs">'+im.map(function(p){return'<div>'+img(p)+'</div>';}).join('')+'</div>':'')+
       '<div class="kit-body"><p class="kit-desc">'+esc(k.resumen)+'</p>'+
-      '<ul class="kit-list">'+top.map(function(i){return'<li><b>'+esc(i[0])+'</b><span>'+esc(i[1])+'</span></li>';}).join('')+'</ul>'+
-      (rest>0?'<button class="kit-more" data-open="'+k.id+'">+ '+rest+' componentes más · ver detalle</button>':'')+
+      '<button class="kit-more" data-open="'+k.id+'">Ver qué incluye ('+k.incluye.length+' componentes)</button>'+
       '<div class="kit-foot">'+(k.oferta?'<span class="price-off">-'+k.oferta+'% OFF</span> ':'')+stock(k)+'<div style="height:10px"></div>'+priceHtml(k)+
       '<div class="kit-actions"><button class="btn btn-forest btn-sm" data-add="'+k.id+'">Agregar al pedido</button><button class="btn btn-ghost btn-sm" data-open="'+k.id+'">Ver detalle</button></div></div>'+
       '</div></article>';
