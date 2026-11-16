@@ -91,6 +91,16 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;display:
 .ship-d{font-size:13px;line-height:1.5;color:var(--muted);}
 .ship-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);background:var(--ok-bg);padding:2px 7px;margin-left:6px;vertical-align:1px;}
 
+/* DOLAR BNA */
+.fx{background:var(--sol-pale);border-bottom:1px solid var(--sol-border);}
+.fx-in{max-width:1240px;margin:0 auto;padding:14px 5%;display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;}
+.fx-val{display:flex;align-items:baseline;gap:10px;flex:none;}
+.fx-lbl{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--warn);}
+.fx-num{font-family:'DM Mono',monospace;font-size:22px;font-weight:500;color:var(--text);font-variant-numeric:tabular-nums;}
+.fx-txt{font-size:13px;line-height:1.5;color:var(--muted);flex:1;min-width:240px;}
+.fx-txt a{color:var(--warn);border-bottom:1px solid var(--sol-border);}
+.fx-txt a:hover{color:var(--sol);}
+
 /* SECTIONS */
 .wrap{max-width:1240px;margin:0 auto;padding:72px 5% 0;}
 .sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px;}
@@ -334,6 +344,13 @@ dialog::backdrop{background:rgba(21,40,21,.55);backdrop-filter:blur(3px);}
   </div>
 </section>
 
+<section class="fx" aria-label="Cotización del dólar">
+  <div class="fx-in">
+    <div class="fx-val"><span class="fx-lbl">Dólar BNA · venta</span><span class="fx-num" id="fxNum">—</span></div>
+    <p class="fx-txt">Los precios en dólares se abonan en pesos al <strong>tipo de cambio oficial vendedor del Banco Nación</strong> del día de pago. <span id="fxDate"></span> <a href="https://www.bna.com.ar/Personas" target="_blank" rel="noopener">Ver cotización en bna.com.ar</a></p>
+  </div>
+</section>
+
 <main>
   <div class="wrap" id="kits">
     <div class="sec-h">
@@ -346,7 +363,7 @@ dialog::backdrop{background:rgba(21,40,21,.55);backdrop-filter:blur(3px);}
   <div class="wrap" id="productos">
     <div class="sec-h">
       <div><span class="eyebrow-d">Catálogo</span><h2>Productos</h2></div>
-      <p id="dolarInfo">Precios en dólares estadounidenses con IVA incluido. Se abonan en pesos al tipo de cambio vendedor del Banco Nación del día de pago.</p>
+      <p>Precios en dólares estadounidenses con IVA incluido. Se abonan en pesos al tipo de cambio oficial vendedor del Banco Nación del día de pago.</p>
     </div>
     <div class="tools">
       <div class="tools-in">
@@ -408,7 +425,7 @@ function item(id){return PROD[id]||KIT[id];}
 function fin(p){return p.oferta?Math.round(p.precio*(100-p.oferta))/100:p.precio;}
 function num(n,d){return n.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});}
 function money(n,m){return m==='ARS'?'$ '+num(n,0):'U$S '+num(n,2);}
-function ars(p){if(!dolar||p.moneda==='ARS')return'';return'≈ $ '+num(Math.round(fin(p)*dolar/100)*100,0)+' al dólar BNA de hoy';}
+function ars(p){if(!dolar||p.moneda==='ARS')return'';return'≈ $ '+num(Math.round(fin(p)*dolar/100)*100,0)+' al dólar BNA venta de hoy';}
 function PH(){return'<svg class="ph" viewBox="0 0 200 234" fill="none" aria-hidden="true"><polygon points="100,24 178,69 178,159 100,204 22,159 22,69" stroke="#C8881A" stroke-width="2.500"/><line x1="100" y1="24" x2="100" y2="204" stroke="#C8881A" opacity=".5"/><line x1="178" y1="69" x2="22" y2="159" stroke="#C8881A" opacity=".5"/><line x1="178" y1="159" x2="22" y2="69" stroke="#C8881A" opacity=".5"/><circle cx="100" cy="114" r="12" fill="#C8881A"/></svg>';}
 function img(p,alt){return p&&p.img?'<img src="tienda/img/'+esc(p.img)+'" alt="'+esc(alt||p.nombre)+'" loading="lazy">':PH();}
 function stock(p){return p.stock==='si'?'<span class="badge b-ok">En stock</span>':'<span class="badge b-warn">'+esc(p.stockTxt||'A pedido')+'</span>';}
@@ -534,7 +551,7 @@ function renderCart(){
   if(t.ARS)h+='<div class="tot"><span>'+(t.USD?'+ Productos en pesos':'Total en pesos')+'</span><b>'+money(t.ARS,'ARS')+'</b></div>';
   if(dolar&&t.USD)h+='<div class="tot"><span>Estimado total en pesos</span><span class="mono">≈ '+money(Math.round(t.USD*dolar+t.ARS),'ARS')+'</span></div>';
   h+='<button class="btn btn-forest" id="send">Enviar pedido por WhatsApp</button>'+
-     '<p class="fine">No se realiza ningún cobro en este paso. Te confirmamos stock, envío y forma de pago por WhatsApp.'+(dolar?' Dólar BNA vendedor de referencia: $ '+num(dolar,2)+'.':'')+'</p>';
+     '<p class="fine">No se realiza ningún cobro en este paso. Te confirmamos stock, envío y forma de pago por WhatsApp.'+(dolar?' Dólar oficial BNA venta de hoy: $ '+num(dolar,2)+'.':' Se toma el dólar oficial BNA venta del día de pago.')+'</p>';
   $('cartFoot').innerHTML=h;
 }
 function add(id,n){if(!item(id))return;cart[id]=(cart[id]||0)+(n||1);if(cart[id]<=0)delete cart[id];save();renderCart();}
@@ -576,8 +593,10 @@ fromHash();window.addEventListener('hashchange',fromHash);
 /* Dólar BNA vendedor (referencia para mostrar el estimado en pesos) */
 fetch('https://dolarapi.com/v1/dolares/oficial').then(function(r){return r.ok?r.json():null;}).then(function(d){
   if(d&&d.venta>0){dolar=+d.venta;renderKits();renderCatalog();renderCart();
-    $('dolarInfo').textContent='Precios en dólares estadounidenses con IVA incluido. Se abonan en pesos al tipo de cambio vendedor del Banco Nación del día de pago (hoy $ '+num(dolar,2)+').';}
-}).catch(function(){});
+    $('fxNum').textContent='$ '+num(dolar,2);
+    var f=d.fechaActualizacion?new Date(d.fechaActualizacion):null;
+    if(f&&!isNaN(f))$('fxDate').textContent='Cotización actualizada el '+f.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'})+' a las '+f.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})+' h.';}
+}).catch(function(){$('fxNum').textContent='ver en bna.com.ar';});
 })();
 </script>
 </body>
