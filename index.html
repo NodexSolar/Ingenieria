@@ -198,8 +198,8 @@ nav.scrolled{background:rgba(250,248,244,.99);box-shadow:0 1px 16px rgba(26,26,1
 .nav-logo{display:flex;align-items:center;gap:14px;cursor:pointer;}
 .nl-main{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--text);line-height:1;display:block;}
 .nl-sub{font-size:8px;font-weight:300;letter-spacing:.5em;text-transform:uppercase;color:var(--sol);line-height:1;display:block;margin-top:3px;}
-.nav-links{display:flex;align-items:center;gap:40px;list-style:none;}
-.nav-links a{font-size:11px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:color .2s;}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,2.1vw,34px);list-style:none;}
+.nav-links a{font-size:11px;font-weight:400;letter-spacing:.16em;white-space:nowrap;text-transform:uppercase;color:var(--muted);transition:color .2s;}
 .nav-links a:hover{color:var(--text);}
 .nav-cta{font-size:10px!important;font-weight:500!important;letter-spacing:.2em!important;color:var(--white)!important;background:var(--forest)!important;padding:10px 22px!important;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background .2s!important;}
 .nav-cta:hover{background:var(--forest2)!important;}
@@ -496,6 +496,16 @@ footer{background:var(--forest);border-top:1px solid rgba(246,241,233,.06);paddi
 .reveal.visible{opacity:1;transform:none;}
 .rd1{transition-delay:.12s;}.rd2{transition-delay:.24s;}.rd3{transition-delay:.36s;}
 
+@media(max-width:1340px){
+  nav{padding:0 3%;}
+  .nav-links{gap:16px;}
+  .nav-links a{font-size:10px;letter-spacing:.1em;}
+  .nav-cta{padding:10px 16px!important;letter-spacing:.14em!important;}
+}
+@media(max-width:1120px){
+  .nav-links{display:none;}
+  .nav-burger{display:flex;}
+}
 @media(max-width:960px){
   #home,.why,.impact-hero{grid-template-columns:1fr;}
   .hero-right{display:none;}
@@ -559,6 +569,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </a>
   <ul class="nav-links">
     <li><a href="#servicios">Servicios</a></li>
+    <li><a href="tienda.html">Productos y Kits</a></li>
     <li><a href="#mantenimiento">Mantenimiento</a></li>
     <li><a href="#proyectos">Proyectos</a></li>
     <li><a href="#nosotros">Nosotros</a></li>
@@ -572,6 +583,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="mob-menu" id="mobMenu">
   <a href="#servicios" onclick="toggleMenu()">Servicios</a>
+  <a href="tienda.html" onclick="toggleMenu()">Productos y Kits</a>
   <a href="#mantenimiento" onclick="toggleMenu()">Mantenimiento</a>
   <a href="#proyectos" onclick="toggleMenu()">Proyectos</a>
   <a href="#nosotros" onclick="toggleMenu()">Nosotros</a>
@@ -1184,6 +1196,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- TIENDA BANNER -->
+<div class="calc-banner reveal" style="background:var(--cream);border-top:1px solid var(--border-lt);border-bottom:1px solid var(--border-lt);">
+  <div class="calc-banner-text">
+    <p class="calc-banner-eyebrow" style="color:var(--sol);">Tienda online</p>
+    <h3 class="calc-banner-title" style="color:var(--text);">Productos y kits<br><em style="color:var(--sol);">listos para instalar.</em></h3>
+    <p class="calc-banner-sub" style="color:var(--muted);">Paneles, inversores, baterías de litio, protecciones, estructuras y kits completos ya dimensionados. Precios con IVA, stock a la vista, retiro gratis en Munro y envíos a todo el país.</p>
+  </div>
+  <div>
+    <a href="tienda.html" class="btn-primary">Ver productos y kits →</a>
+  </div>
+</div>
+
 <!-- CALCULADORA BANNER -->
 <div class="calc-banner reveal">
   <div class="calc-banner-text">
@@ -1257,7 +1281,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <p class="fb-tag">"Donde tu energía toma forma."</p>
     </div>
-    <div><p class="fc-title">Servicios</p><ul class="fc-links"><li><a href="#servicios">Solar Residencial</a></li><li><a href="#servicios">Solar Industrial</a></li><li><a href="#servicios">Consultoría EPC</a></li><li><a href="#servicios">Mantenimiento</a></li></ul></div>
+    <div><p class="fc-title">Servicios</p><ul class="fc-links"><li><a href="#servicios">Solar Residencial</a></li><li><a href="#servicios">Solar Industrial</a></li><li><a href="#servicios">Consultoría EPC</a></li><li><a href="#servicios">Mantenimiento</a></li><li><a href="tienda.html">Productos y kits instalables</a></li></ul></div>
     <div><p class="fc-title">Empresa</p><ul class="fc-links"><li><a href="#nosotros">Nosotros</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#servicios">Proceso</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     <div><p class="fc-title">Contacto</p><ul class="fc-links"><li><a href="https://wa.me/5491176438672" target="_blank">WhatsApp</a></li><li><a href="mailto:nodexsolar@gmail.com">Email</a></li><li><a href="calculadora.html" target="_blank">Calculadora</a></li><li><a href="https://www.instagram.com/nodex.solar/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/nodex-solar" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://maps.app.goo.gl/66e1yWhtgXgQyr1fA" target="_blank" rel="noopener">Google Maps</a></li></ul></div>
   </div>
