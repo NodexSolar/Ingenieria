@@ -253,6 +253,9 @@ nav.scrolled{background:rgba(250,248,244,.99);box-shadow:0 1px 16px rgba(26,26,1
 
 /* FOTO */
 .foto-section{position:relative;overflow:hidden;height:80vh;min-height:520px;display:flex;align-items:center;justify-content:center;}
+.foto-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.45);}
+#fotoVideo{opacity:0;transition:opacity .8s;}
+#fotoVideo.on{opacity:1;}
 
 /* SECTION LAYOUT */
 .page{padding:100px 80px;}
@@ -674,7 +677,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- FOTO -->
 <section class="foto-section">
-  <img src="cada-techo-nodo-solar.webp" alt="Instalación solar en techo de loza" width="1920" height="768" style="position:absolute;inset:0;width:100%;height:100%;filter:brightness(.45);">
+  <picture>
+    <source media="(max-width:768px)" srcset="techo-nodo-solar-movil.webp">
+    <img src="techo-nodo-solar.webp" alt="Vivienda con paneles solares instalados por Nodex Solar, vista desde drone" width="1920" height="1080" loading="lazy" class="foto-media">
+  </picture>
+  <video id="fotoVideo" class="foto-media" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(21,40,21,.82) 0%,rgba(21,40,21,.25) 65%,rgba(21,40,21,.5) 100%);"></div>
   <div style="position:absolute;inset:0;opacity:.03;background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2252%22 viewBox=%220 0 60 52%22%3E%3Cpolygon points=%2230,1 59,17 59,35 30,51 1,35 1,17%22 stroke=%22%23EF9F27%22 stroke-width=%221%22 fill=%22none%22/%3E%3C/svg%3E');background-size:60px 52px;"></div>
   <div style="position:relative;z-index:1;max-width:900px;padding:0 80px;">
@@ -1306,6 +1313,19 @@ window.addEventListener('scroll',()=>{
   document.getElementById('progress-bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
   document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
 });
+/* Video de fondo: carga recién al acercarse, se pausa fuera de pantalla */
+(function(){
+  const v=document.getElementById('fotoVideo');
+  if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  v.muted=true;
+  v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
+  new IntersectionObserver(es=>{
+    if(es[es.length-1].isIntersecting){
+      if(!v.src)v.src=matchMedia('(max-width:768px)').matches?'techo-nodo-solar-movil.mp4':'techo-nodo-solar.mp4';
+      v.play().catch(()=>{});
+    }else v.pause();
+  },{rootMargin:'200px 0px'}).observe(v);
+})();
 const revObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
 function toggleMenu(){document.getElementById('mobMenu').classList.toggle('open');}
